@@ -1,0 +1,29 @@
+{
+  "name": "solana-trading-bot-shared",
+  "version": "1.0.0",
+  "description": "Shared API services for Solana trading bots",
+  "main": "api-config.js",
+  "type": "module",
+  "dependencies": {
+    "@solana/web3.js": "^1.95.0",
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "chalk": "^5.3.0"
+  },
+  "scripts": {
+    "test-apis": "node api-examples.js run full",
+    "check-services": "node api-examples.js run services",
+    "monitor-new": "node api-examples.js run new-listings",
+    "trending": "node api-examples.js run trending"
+  },
+  "keywords": [
+    "solana",
+    "trading",
+    "api",
+    "birdeye",
+    "jupiter",
+    "blockchain"
+  ],
+  "author": "Solana Trading Bot",
+  "license": "MIT"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "maestro-solana-trading-bot",
+  "version": "1.0.0",
+  "description": "Professional Maestro-style Solana trading bot with multi-wallet support and advanced features",
+  "type": "module",
+  "main": "maestro-launcher.js",
+  "scripts": {
+    "start": "node telegram-ai-scraper.js",
+    "ai": "node telegram-ai-scraper.js",
+    "dev": "nodemon telegram-ai-scraper.js",
+    "test": "echo \"Telegram AI Scraper Bot Ready\" && exit 0",
+    "clean": "rm -rf .data/* && echo \"Data cleared\"",
+    "setup": "echo 'Configure your .env file with TELEGRAM_BOT_TOKEN and API keys'",
+    "docs": "echo 'API Documentation: docs/api/' && ls docs/api/",
+    "archived": "echo 'Archived files: archived/' && ls archived/"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.0",
+    "@solana/web3.js": "^1.87.6",
+    "axios": "^1.6.2",
+    "bignumber.js": "^9.1.2",
+    "body-parser": "^1.20.3",
+    "bs58": "^5.0.0",
+    "chalk": "^5.3.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.21.2",
+    "grammy": "^1.19.2",
+    "lodash": "^4.17.21",
+    "node-cron": "^3.0.3",
+    "node-fetch": "^3.3.2",
+    "uuid": "^9.0.1",
+    "winston": "^3.11.0",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.4",
+    "nodemon": "^3.0.2"
+  },
+  "keywords": [
+    "solana",
+    "trading-bot",
+    "telegram-bot",
+    "maestro",
+    "defi",
+    "cryptocurrency",
+    "multi-wallet",
+    "professional-trading",
+    "jupiter",
+    "birdeye",
+    "raydium",
+    "pump-fun"
+  ],
+  "author": "Maestro Trading Bot Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/maestro-solana-trading-bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/maestro-solana-trading-bot/issues"
+  },
+  "homepage": "https://github.com/your-username/maestro-solana-trading-bot#readme"
+}
