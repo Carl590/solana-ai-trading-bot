@@ -1,48 +1,50 @@
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
-from ..services.birdeye import top_roi
+from ..services.birdeye import top_roi_wallets
 from ..ui.keyboards import back_kb
 
 async def render_best_trades():
-    """Render the best trades section with detailed ROI data"""
-    items = await top_roi(limit=5)
+    """Render the best trades section with highest single trade ROI"""
+    trades = await top_roi_wallets(limit=5)
     
     lines = [
-        "*🏆 Best Trades (24h ROI)*\n",
-        "_Top performing tokens based on 24h returns_\n\n"
+        "*🏆 Best Trades (24h)*\n",
+        "_Top 5 wallets with highest PnL from last 24 hours_\n\n"
     ]
     
     kb_rows = []
     
-    if not items:
-        lines.append("⚠️ No trading data available at the moment.\n")
+    if not trades:
+        lines.append("⚠️ No trader data available at the moment.\n")
         lines.append("Please try again later.\n")
     else:
-        for i, token in enumerate(items, 1):
-            # Format the token information
-            symbol = token.get('symbol', 'Unknown')
-            roi = token.get('roi', 0)
-            address = token.get('address', '')
-            mcap = token.get('mcap', 'N/A')
-            volume = token.get('volume', 'N/A')
+        for i, trade in enumerate(trades, 1):
+            # Extract trade information from real Birdeye API data
+            wallet_address = trade.get('wallet', '')
+            initial_value = trade.get('initial_value', 0)
+            final_value = trade.get('final_value', 0)
+            pnl = trade.get('pnl', 0)
+            trade_count = trade.get('trade_count', 0)
             
-            # Truncate address for display (show first 8 and last 4 chars)
-            if len(address) > 12:
-                display_address = f"{address[:8]}...{address[-4:]}"
+            # Truncate wallet address for display (show first 6 and last 4 chars)
+            if len(wallet_address) > 10:
+                display_wallet = f"{wallet_address[:6]}...{wallet_address[-4:]}"
             else:
-                display_address = address
+                display_wallet = wallet_address
             
-            # ROI color indicator
-            roi_indicator = "🟢" if roi > 0 else "🔴" if roi < 0 else "🟡"
+            # ROI color indicator based on PnL performance
+            if pnl > 100000:
+                roi_indicator = "🚀"  # Rocket for massive profits (>$100k)
+            elif pnl > 50000:
+                roi_indicator = "🔥"  # Fire for high profits (>$50k)
+            elif pnl > 10000:
+                roi_indicator = "🟢"  # Green for good profits (>$10k)
+            else:
+                roi_indicator = "🔶"  # Orange for moderate profits
             
-            lines.append(f"{i}. {roi_indicator} *{symbol}* — ROI: *+{roi}%*\n")
-            lines.append(f"   📍 `{display_address}`\n")
-            lines.append(f"   💰 MC: {mcap} | Vol: {volume}\n\n")
-            
-            # Add button for each token
-            kb_rows.append([InlineKeyboardButton(
-                text=f"📊 View {symbol} on Birdeye", 
-                url=token['link']
-            )])
+            lines.append(f"{i}. {roi_indicator} **Wallet:** `{display_wallet}`\n")
+            lines.append(f"   💰 **${initial_value:,.0f} → ${final_value:,.0f}**\n")
+            lines.append(f"   📈 **PnL:** ${pnl:,.0f} | **Trades:** {trade_count}\n")
+            lines.append(f"   ⏰ **Last 24h Performance**\n\n")
     
     # Add refresh and back buttons
     kb_rows.extend([

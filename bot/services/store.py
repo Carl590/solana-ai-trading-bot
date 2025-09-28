@@ -29,6 +29,10 @@ async def set_user_flag(user_id:int, key:str, value:bool):
     """Set boolean flag for user"""
     _USERS.setdefault(user_id, {})[key] = value
 
+async def get_user_data(user_id: int):
+    """Get all user data"""
+    return _USERS.setdefault(user_id, {})
+
 async def save_wallet(user_id:int, name:str, enc_secret:str):
     """Save encrypted wallet for user"""
     _USERS.setdefault(user_id, {}).setdefault('wallets', []).append({"name":name, "secret":enc_secret})

@@ -13,14 +13,40 @@ def back_kb():
     return InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='⬅️ Back', callback_data=BACK_MAIN)]])
 
 def run_menu_kb(is_running: bool):
-    toggle = '⏹ Stop' if is_running else '▶️ Start'
+    # Main control button
+    if is_running:
+        toggle_text = '⏹️ STOP BOT'
+        toggle_color = '🔴'
+    else:
+        toggle_text = '▶️ START BOT'
+        toggle_color = '🟢'
+    
     return InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text=toggle, callback_data=RUN_TOGGLE)],
-        [InlineKeyboardButton(text='Buy Amount (SOL)', callback_data=SET_BUY)],
-        [InlineKeyboardButton(text='Min/Max Liquidity', callback_data=SET_MIN_LIQ), InlineKeyboardButton(text=' ', callback_data='IGNORE')],
-        [InlineKeyboardButton(text='Min/Max MCap', callback_data=SET_MIN_MC), InlineKeyboardButton(text=' ', callback_data='IGNORE')],
-        [InlineKeyboardButton(text='Max Slippage', callback_data=SET_SLIPPAGE)],
-        [InlineKeyboardButton(text='Gas Delta (SOL)', callback_data=SET_GAS_DELTA)],
-        [InlineKeyboardButton(text='Sell Limit: AI', callback_data=SET_SELL_AI), InlineKeyboardButton(text='Manual', callback_data=SET_SELL_MANUAL)],
-        [InlineKeyboardButton(text='⬅️ Back', callback_data=BACK_MAIN)]
+        # Main control
+        [InlineKeyboardButton(text=f'{toggle_color} {toggle_text}', callback_data=RUN_TOGGLE)],
+        
+        # Trading Parameters Section
+        [InlineKeyboardButton(text='💰 Buy Amount', callback_data=SET_BUY),
+         InlineKeyboardButton(text='⚡ Slippage', callback_data=SET_SLIPPAGE)],
+        
+        [InlineKeyboardButton(text='⛽ Gas Fee', callback_data=SET_GAS_DELTA)],
+        
+        # Token Filters Section
+        [InlineKeyboardButton(text='💧 Min Liquidity', callback_data=SET_MIN_LIQ),
+         InlineKeyboardButton(text='💧 Max Liquidity', callback_data=SET_MAX_LIQ)],
+        
+        [InlineKeyboardButton(text='📈 Min Market Cap', callback_data=SET_MIN_MC),
+         InlineKeyboardButton(text='📈 Max Market Cap', callback_data=SET_MAX_MC)],
+        
+        # Exit Strategy
+        [InlineKeyboardButton(text='🧠 AI Exit', callback_data=SET_SELL_AI),
+         InlineKeyboardButton(text='👤 Manual Exit', callback_data=SET_SELL_MANUAL)],
+        
+        # Quick Presets
+        [InlineKeyboardButton(text='🚀 Aggressive Mode', callback_data='PRESET_AGGRESSIVE'),
+         InlineKeyboardButton(text='🛡️ Safe Mode', callback_data='PRESET_SAFE')],
+        
+        # Navigation
+        [InlineKeyboardButton(text='🔄 Reset to Defaults', callback_data='RESET_DEFAULTS')],
+        [InlineKeyboardButton(text='⬅️ Back to Main', callback_data=BACK_MAIN)]
     ])

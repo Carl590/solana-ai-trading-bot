@@ -10,8 +10,8 @@ from aiogram import Bot, Dispatcher
 from dotenv import load_dotenv
 
 # === DASHBOARD_WIRING ===
-from bot.ui.dashboard import ensure_dashboard_message
-from bot.ui.handlers import register_handlers
+from ui.dashboard import ensure_dashboard_message
+from ui.handlers import register_handlers
 
 async def startup(bot):
     """Startup function called when bot starts"""
