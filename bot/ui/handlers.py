@@ -56,12 +56,7 @@ async def cb_best(c: CallbackQuery):
     text, kb = await render_best_trades()
     await c.message.edit_text(text, reply_markup=kb, parse_mode='Markdown')
 
-@router.callback_query(F.data == 'REFRESH_BEST')
-async def cb_refresh_best(c: CallbackQuery):
-    # Show loading message
-    await c.answer("🔄 Refreshing best trades data...")
-    text, kb = await render_best_trades()
-    await c.message.edit_text(text, reply_markup=kb, parse_mode='Markdown')
+# Refresh button removed - data now auto-refreshes every 10 minutes
 
 @router.callback_query(F.data == MENU_MONITOR)
 async def cb_monitor(c: CallbackQuery):
