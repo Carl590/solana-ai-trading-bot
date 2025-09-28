@@ -8,22 +8,26 @@ import subprocess
 
 def check_dependencies():
     """Check if required dependencies are installed"""
-    required_packages = ['aiogram', 'aiohttp', 'python-dotenv']
+    required_packages = [
+        ('aiogram', 'aiogram'),
+        ('aiohttp', 'aiohttp'),
+        ('python-dotenv', 'dotenv')
+    ]
     missing_packages = []
     
-    for package in required_packages:
+    for package_name, import_name in required_packages:
         try:
-            __import__(package.replace('-', '_'))
+            __import__(import_name)
         except ImportError:
-            missing_packages.append(package)
+            missing_packages.append(package_name)
     
     if missing_packages:
         print("❌ Missing required packages:")
         for package in missing_packages:
             print(f"   - {package}")
         print("\n🔧 Install dependencies with:")
-        print("   pip install -r requirements.txt")
-        print("   or: pip install aiogram aiohttp python-dotenv")
+        print("   pip3 install -r requirements.txt")
+        print("   or: pip3 install aiogram aiohttp python-dotenv")
         return False
     
     return True

@@ -13,8 +13,8 @@ from dotenv import load_dotenv
 from bot.ui.dashboard import ensure_dashboard_message
 from bot.ui.handlers import register_handlers
 
-async def startup(dp, bot):
-    register_handlers(dp)
+async def startup(bot):
+    """Startup function called when bot starts"""
     await ensure_dashboard_message(bot)
 
 def main():
@@ -34,6 +34,9 @@ def main():
     
     bot = Bot(token=bot_token)
     dp = Dispatcher()
+    
+    # Register handlers
+    register_handlers(dp)
     
     # Register startup hook
     dp.startup.register(startup)
